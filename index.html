@@ -34,7 +34,11 @@
       font-family: inherit;
       font-size: 15px;
     }
-    textarea { resize: vertical; }
+    textarea { 
+        max-width: 100%; 
+        resize: vertical;
+        overflow-wrap: anywhere;
+     }
     button {
       background: #e05a47;
       color: #fff;
@@ -59,7 +63,14 @@
     .card:hover { transform: translateY(-2px); }
     .from { font-weight: 700; font-size: 16px; }
     .hint { font-size: 12px; opacity: 0.75; margin-top: 6px; }
-    .pesan { display: none; margin-top: 10px; line-height: 1.5; white-space: pre-line; }
+    .pesan { 
+        display: none; 
+        max-width: 100%;
+        margin-top: 10px; 
+        line-height: 1.5; 
+        white-space: pre-line; 
+        overflow-wrap: anywhere;
+    }
     .card.terbuka .pesan { display: block; }
     .card.terbuka .hint { display: none; }
   </style>
