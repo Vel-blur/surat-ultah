@@ -104,6 +104,20 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const suratRef = collection(db, "ucapan_ultah");
+    const params = new URLSearchParams(window.location.search);
+const isModeTulis = params.get("mode") === "tulis";
+const formBox = document.querySelector(".form-box");
+const daftarSurat = document.getElementById("daftarSurat");
+
+// Sembunyikan form jika bukan mode tulis (cocok untuk link penerima ulang tahun)
+if (formBox) {
+  formBox.style.display = isModeTulis ? "block" : "none";
+}
+
+// Saat mode tulis, sembunyikan daftar surat agar teman fokus mengisi pesan
+if (daftarSurat && isModeTulis) {
+  daftarSurat.style.display = "none";
+}
 
     const btnKirim = document.getElementById("btnKirim");
     btnKirim.addEventListener("click", async () => {
